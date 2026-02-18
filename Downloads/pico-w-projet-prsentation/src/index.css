@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pico-green: #4dc850;
+  --color-pico-dark: #0d1117;
+  --color-pico-card: #161b22;
+  --color-pico-border: #30363d;
+  --color-pico-text: #c9d1d9;
+  --color-pico-muted: #8b949e;
+  --color-cyber-red: #f85149;
+  --color-cyber-orange: #f0883e;
+  --color-iot-blue: #58a6ff;
+  --color-net-purple: #bc8cff;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    background-color: #0d1117;
+    color: #c9d1d9;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0d1117;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #30363d;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #484f58;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(77, 200, 80, 0.2); }
+  50% { box-shadow: 0 0 40px rgba(77, 200, 80, 0.4); }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #4dc850, #58a6ff, #bc8cff);
+  background-size: 200% 200%;
+  animation: gradient-shift 4s ease infinite;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.card-hover {
+  transition: all 0.3s ease;
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+}
+
+.glow-green { box-shadow: 0 0 30px rgba(77, 200, 80, 0.15); }
+.glow-blue { box-shadow: 0 0 30px rgba(88, 166, 255, 0.15); }
+.glow-red { box-shadow: 0 0 30px rgba(248, 81, 73, 0.15); }
+.glow-purple { box-shadow: 0 0 30px rgba(188, 140, 255, 0.15); }
